@@ -5,3 +5,7 @@ These are the things systemd actually does which users want and for which tests 
 # [[Requirements]]
 
 These are everything else we want out of this besides the use cases.
+
+# If you want to get angry...
+
+* http://0pointer.de/blog/projects/the-biggest-myths.html
