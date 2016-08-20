@@ -18,6 +18,6 @@ To be a compelling replacement we have to prove we perform as well as or better 
 
 Of course we have to actually build the replacements.
 
-## [[Promote]]
+## [[Advocacy]]
 
 For our replacements to be valuable, they need a devoted community.
