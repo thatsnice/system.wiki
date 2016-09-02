@@ -53,3 +53,51 @@
 # Observed
 
 Here we note aspects of systemd in the wild. What does /sbin/init do? That kind of thing.
+
+## PID 1 on a running desktop
+
+```
+rdeforest@bunowen:~
+$ ls -l /sbin/init
+lrwxrwxrwx 1 root root 20 Aug 17 22:03 /sbin/init -> /lib/systemd/systemd
+
+rdeforest@bunowen:~
+$ ls -l /lib/systemd/systemd
+-rwxr-xr-x 1 root root 1034816 Aug 17 22:03 /lib/systemd/systemd
+
+rdeforest@bunowen:~
+$ ps --pid 1 u
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  0.0  0.0 202700  7104 ?        Ss   Aug03   0:11 /lib/systemd/systemd --system --deserialize 19
+
+rdeforest@bunowen:~
+$ ldd /lib/systemd/systemd
+	linux-vdso.so.1 (0x00007ffdf1ba0000)
+	libsystemd-shared-231.so => /lib/systemd/libsystemd-shared-231.so (0x00007fc62d1b2000)
+	libselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007fc62cf67000)
+	librt.so.1 => /lib/x86_64-linux-gnu/librt.so.1 (0x00007fc62cd5e000)
+	libseccomp.so.2 => /lib/x86_64-linux-gnu/libseccomp.so.2 (0x00007fc62cb19000)
+	libpam.so.0 => /lib/x86_64-linux-gnu/libpam.so.0 (0x00007fc62c90a000)
+	libaudit.so.1 => /lib/x86_64-linux-gnu/libaudit.so.1 (0x00007fc62c6e1000)
+	libkmod.so.2 => /lib/x86_64-linux-gnu/libkmod.so.2 (0x00007fc62c4ca000)
+	libapparmor.so.1 => /lib/x86_64-linux-gnu/libapparmor.so.1 (0x00007fc62c2b9000)
+	libmount.so.1 => /lib/x86_64-linux-gnu/libmount.so.1 (0x00007fc62c06e000)
+	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fc62be51000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fc62bab0000)
+	libcap.so.2 => /lib/x86_64-linux-gnu/libcap.so.2 (0x00007fc62b8a9000)
+	liblzma.so.5 => /lib/x86_64-linux-gnu/liblzma.so.5 (0x00007fc62b686000)
+	libgcrypt.so.20 => /lib/x86_64-linux-gnu/libgcrypt.so.20 (0x00007fc62b377000)
+	libacl.so.1 => /lib/x86_64-linux-gnu/libacl.so.1 (0x00007fc62b16d000)
+	libidn.so.11 => /lib/x86_64-linux-gnu/libidn.so.11 (0x00007fc62af39000)
+	/lib64/ld-linux-x86-64.so.2 (0x000055f12c889000)
+	libpcre.so.3 => /lib/x86_64-linux-gnu/libpcre.so.3 (0x00007fc62acc6000)
+	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fc62aac1000)
+	libcap-ng.so.0 => /lib/x86_64-linux-gnu/libcap-ng.so.0 (0x00007fc62a8bb000)
+	libblkid.so.1 => /lib/x86_64-linux-gnu/libblkid.so.1 (0x00007fc62a677000)
+	libgpg-error.so.0 => /lib/x86_64-linux-gnu/libgpg-error.so.0 (0x00007fc62a463000)
+	libattr.so.1 => /lib/x86_64-linux-gnu/libattr.so.1 (0x00007fc62a25d000)
+	libuuid.so.1 => /lib/x86_64-linux-gnu/libuuid.so.1 (0x00007fc62a058000)
+
+rdeforest@bunowen:~
+$ 
+```
