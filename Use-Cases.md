@@ -105,3 +105,7 @@ $ uptime
 rdeforest@bunowen:~
 $ 
 ```
+
+## Explorability: How do I change when/how a process runs?
+
+Going to see how hard it is to figure out how to modify the boot and process management config.
