@@ -49,3 +49,7 @@
 * Systemd is moving strongly in the direction of configuration-less system (i.e. “empty /etc/”). So /etc/fstab might be empty on a system with a GPT partition table, with partitions mounted in appropriate places based on their type id. This means that the configuration of the common one-machine-one-disk setup becomes even simpler.
   * I'm not sure if this is good or not. /etc has been a public interface for a long time, so this is likely breaking compatibility with legacy software.
   * This "feature" may not be a goal of the NiceSystem
+
+# Observed
+
+Here we note aspects of systemd in the wild. What does /sbin/init do? That kind of thing.
