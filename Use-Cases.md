@@ -99,5 +99,9 @@ $ ldd /lib/systemd/systemd
 	libuuid.so.1 => /lib/x86_64-linux-gnu/libuuid.so.1 (0x00007fc62a058000)
 
 rdeforest@bunowen:~
+$ uptime
+ 16:45:45 up 29 days, 21:27,  2 users,  load average: 0.03, 0.11, 0.12
+
+rdeforest@bunowen:~
 $ 
 ```
