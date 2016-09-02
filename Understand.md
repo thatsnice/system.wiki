@@ -13,3 +13,7 @@ Dependencies and dependents of systemd.
 # If you want to get angry...
 
 * http://0pointer.de/blog/projects/the-biggest-myths.html
+
+## If you want some comfort...
+
+* https://wiki.debian.org/Debate/initsystem/sysvinit
